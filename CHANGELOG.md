@@ -1,3 +1,14 @@
+## [1.46.23](https://github.com/ElJijuna/code-languages/compare/v1.46.22...v1.46.23) (2026-11-29)
+
+
+### Bug Fixes
+
+* update Gradle metadata to 9.9.3 ([ba8b0b1](https://github.com/ElJijuna/code-languages/commit/ba8b0b11f542c465fab1ae9c0ba85e7cb658fec1))
+* update Mermaid metadata to 12.4.0 ([5378740](https://github.com/ElJijuna/code-languages/commit/5378740bdb27275d487545e332a3378252b160a8))
+* update Rego metadata to OPA 1.23.0 ([a478fb6](https://github.com/ElJijuna/code-languages/commit/a478fb6a8056c9408b1471d5714303098d527521))
+* update Rust metadata to 1.100.1 ([7a6ef7e](https://github.com/ElJijuna/code-languages/commit/7a6ef7e4f084a6fe43644e7c1d72e66a391c38a4))
+* update Textile metadata to 4.1.12 ([d6f9088](https://github.com/ElJijuna/code-languages/commit/d6f908896aa9a665ed9212f195995cd64df0bb0d))
+
 ## [1.46.22](https://github.com/ElJijuna/code-languages/compare/v1.46.21...v1.46.22) (2026-11-26)
 
 
