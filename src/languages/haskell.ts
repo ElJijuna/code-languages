@@ -12,7 +12,7 @@ export const haskell = {
     packageManagers: ['Cabal', 'Stack', 'GHCup'],
     ecosystems: ['Functional Programming', 'Compilers', 'Research', 'Financial Systems'],
   },
-  version: 'GHC 9.14.1',
+  version: 'GHC 9.14.2',
   logo: 'https://cdn.simpleicons.org/haskell/5D4F85',
   color: '#5D4F85',
   i18n: {
