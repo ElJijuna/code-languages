@@ -11,7 +11,7 @@ export const flatbuffers = {
     runtimes: ['flatc'],
     ecosystems: ['Serialization', 'Games', 'Mobile'],
   },
-  version: '25.12.19',
+  version: '26.12.11',
   logo: 'https://flatbuffers.dev/assets/images/favicon.png',
   color: '#0F9D58',
   i18n: {
