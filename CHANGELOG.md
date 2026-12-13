@@ -1,3 +1,40 @@
+## [1.46.24](https://github.com/ElJijuna/code-languages/compare/v1.46.23...v1.46.24) (2026-12-13)
+
+
+### Bug Fixes
+
+* update Astro metadata to 7.5.1 ([60e2d2e](https://github.com/ElJijuna/code-languages/commit/60e2d2e3ab0bd8309b98a963068f89b6fb45c88c))
+* update Chapel metadata to 2.11.0 ([b0e0469](https://github.com/ElJijuna/code-languages/commit/b0e0469d2452759c31ad11d9500dd4e363af4efa))
+* update Clojure metadata to 1.12.8 ([3279134](https://github.com/ElJijuna/code-languages/commit/3279134f96bda4bc272901f7eb5f1452cac05d26))
+* update Common Expression Language metadata to 0.27.0 ([da099b5](https://github.com/ElJijuna/code-languages/commit/da099b5b1c17fc833b9d4e77580cc5951a739bf8))
+* update CUDA metadata to 13.5.1 ([d47357d](https://github.com/ElJijuna/code-languages/commit/d47357dc69aa1b13c598d61299e7ed943274a17d))
+* update Dart metadata to 3.14.3 ([8e0027a](https://github.com/ElJijuna/code-languages/commit/8e0027a9d1bb0614333cdea1ad49223513198bd1))
+* update Erlang metadata to OTP 29.2 ([901cb95](https://github.com/ElJijuna/code-languages/commit/901cb956d9c921ffb6dd4612903072537b773531))
+* update FlatBuffers metadata to 26.12.11 ([9cf6cd4](https://github.com/ElJijuna/code-languages/commit/9cf6cd4e2150430e8084026a90defd0ba6caf11e))
+* update GDScript metadata to 4.8 ([c3b4297](https://github.com/ElJijuna/code-languages/commit/c3b4297cb164d2dfadb6b37ac432827793a53642))
+* update Go metadata to 1.27.5 ([e28f1ef](https://github.com/ElJijuna/code-languages/commit/e28f1efcea16b5661bb057f482458ac08106e736))
+* update Gradle metadata to 9.9.4 ([00e150c](https://github.com/ElJijuna/code-languages/commit/00e150ce632d5b6289238b6ab9882ee98997732a))
+* update Groovy metadata to 6.0.1 ([4164cf2](https://github.com/ElJijuna/code-languages/commit/4164cf209edb9debc0d2f43b7a03221a11fceaf8))
+* update Haskell metadata to GHC 9.14.2 ([99d650b](https://github.com/ElJijuna/code-languages/commit/99d650b96e0706f819759146d47240f80525907e))
+* update Julia metadata to 1.13.5 ([39ce128](https://github.com/ElJijuna/code-languages/commit/39ce128b7f73085fe4f3fac4b3e519bca4de1e0a))
+* update KCL metadata to 0.13.4 ([bfeaa73](https://github.com/ElJijuna/code-languages/commit/bfeaa73b8dba0453c7d00390a6f3a04dca495aaa))
+* update Kotlin metadata to 2.5.0 ([ea7ebaf](https://github.com/ElJijuna/code-languages/commit/ea7ebaf62e074144f03af41585b90ae297c6bdce))
+* update Liquid metadata to 10.31.0 ([3dc9cd7](https://github.com/ElJijuna/code-languages/commit/3dc9cd7cf077c505118a40a64ed196973b920fef))
+* update LLVM IR metadata to 23.1.7 ([ef4f2f5](https://github.com/ElJijuna/code-languages/commit/ef4f2f5d69c55172d55ec1fad2e097f447db19c4))
+* update Luau metadata to 0.750 ([3145192](https://github.com/ElJijuna/code-languages/commit/3145192828028ab4df7cdf486240657e0291413b))
+* update Mermaid metadata to 12.4.1 ([335067c](https://github.com/ElJijuna/code-languages/commit/335067c8fc6b128a236e6e25cafdc9399cbfd1da))
+* update nginx metadata to 1.30.9 ([7b2215f](https://github.com/ElJijuna/code-languages/commit/7b2215f6a96ff030c3b5d735ab87a8e5c24fe240))
+* update PowerShell metadata to 7.7.1 ([8ca403c](https://github.com/ElJijuna/code-languages/commit/8ca403cadda794257af8122d18e45f53bfc1b3f9))
+* update Protocol Buffers metadata to 37.0 ([1246333](https://github.com/ElJijuna/code-languages/commit/1246333d861c151343b4bf9be512b9cb7e663d6d))
+* update Python metadata to 3.15.3 ([5b5bde9](https://github.com/ElJijuna/code-languages/commit/5b5bde9624f4807d885948319043ecfd866a2b31))
+* update Razor metadata to 11.0.1 ([df31c29](https://github.com/ElJijuna/code-languages/commit/df31c29303b76ffea1bb518e64009dab1b238a99))
+* update Rego metadata to OPA 1.23.2 ([eb1c419](https://github.com/ElJijuna/code-languages/commit/eb1c41915c50a44ee46e0fb3c42f59b51a7caddd))
+* update Sass metadata to 1.109.0 ([e35efa3](https://github.com/ElJijuna/code-languages/commit/e35efa32e17e4349d871206042d92d0166ac4344))
+* update Solidity metadata to 0.9.0 ([7f3ea0d](https://github.com/ElJijuna/code-languages/commit/7f3ea0db344f6ac9539ee036feafab930c22151b))
+* update Svelte metadata to 5.60.2 ([97e016c](https://github.com/ElJijuna/code-languages/commit/97e016c5260b725d4fccfd9266edb5ccb54386bf))
+* update Textile metadata to 4.1.13 ([679ae53](https://github.com/ElJijuna/code-languages/commit/679ae53e9dca8e24568e2ff9027b0a55839f0c4f))
+* update Vue metadata to 3.5.47 ([1753fcf](https://github.com/ElJijuna/code-languages/commit/1753fcf1271b0d9c5f42073b331912739f6746f8))
+
 ## [1.46.23](https://github.com/ElJijuna/code-languages/compare/v1.46.22...v1.46.23) (2026-11-29)
 
 
