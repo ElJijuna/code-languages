@@ -13,7 +13,7 @@ export const protobuf = {
     packageManagers: ['Buf', 'npm', 'Maven', 'Go modules', 'NuGet', 'PyPI'],
     ecosystems: ['gRPC', 'APIs', 'Microservices', 'Data Serialization'],
   },
-  version: '36.2',
+  version: '37.0',
   logo: 'https://cdn.simpleicons.org/google/4285F4',
   color: '#4285F4',
   i18n: {
