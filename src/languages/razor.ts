@@ -12,7 +12,7 @@ export const razor = {
     packageManagers: ['NuGet'],
     ecosystems: ['.NET', 'ASP.NET Core', 'Web', 'Blazor'],
   },
-  version: '11.0.0',
+  version: '11.0.1',
   logo: 'https://cdn.simpleicons.org/dotnet/512BD4',
   color: '#512BD4',
   i18n: {
