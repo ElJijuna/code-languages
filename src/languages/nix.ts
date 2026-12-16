@@ -12,7 +12,7 @@ export const nix = {
     packageManagers: ['nix', 'nix flakes'],
     ecosystems: ['Linux', 'macOS', 'NixOS', 'DevOps'],
   },
-  version: '2.36.0',
+  version: '2.36.1',
   logo: 'https://cdn.simpleicons.org/nixos/5277C3',
   color: '#5277C3',
   i18n: {
