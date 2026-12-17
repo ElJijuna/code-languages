@@ -1,3 +1,20 @@
+## [1.46.25](https://github.com/ElJijuna/code-languages/compare/v1.46.24...v1.46.25) (2026-12-17)
+
+
+### Bug Fixes
+
+* update Astro metadata to 7.5.2 ([049f89c](https://github.com/ElJijuna/code-languages/commit/049f89c08a1902c0d5e32cd664e41bfcdfdf9981))
+* update Bicep metadata to 0.50.24 ([70e1b69](https://github.com/ElJijuna/code-languages/commit/70e1b693a4b456d489a0a2da14f32ef1e6d20e24))
+* update CUE metadata to 0.18.1 ([246083d](https://github.com/ElJijuna/code-languages/commit/246083d134421dd2aba07b3be5568e2ad53eb2a6))
+* update Dart metadata to 3.14.4 ([5ea8508](https://github.com/ElJijuna/code-languages/commit/5ea85087b673c40ea2a599eb41610a40d26832e4))
+* update HCL metadata to 2.26.0 ([da72f23](https://github.com/ElJijuna/code-languages/commit/da72f23198d4ddc491f89552bd6189e14b71e158))
+* update Lean metadata to 4.37.0 ([4fbc3ab](https://github.com/ElJijuna/code-languages/commit/4fbc3ab9c7a3b26413f4eb007ceb9b57b1c185c9))
+* update Nim metadata to 2.4.4 ([e83fee4](https://github.com/ElJijuna/code-languages/commit/e83fee4bcadb4fb30e3f77c90529f4ca75b765f3))
+* update Nix metadata to 2.36.1 ([aeed0b4](https://github.com/ElJijuna/code-languages/commit/aeed0b4f21bdde64d4a59b64380d96668b19ac0d))
+* update Svelte metadata to 5.61.1 ([61a6c97](https://github.com/ElJijuna/code-languages/commit/61a6c97ad4fa6769744556f6d0ef3823348b829d))
+* update Swift metadata to 6.4.4 ([01174dc](https://github.com/ElJijuna/code-languages/commit/01174dc0875e0165dfdadf7ae71ca54bd1979868))
+* update Textile metadata to 4.1.15 ([3c1deb5](https://github.com/ElJijuna/code-languages/commit/3c1deb55a8c12a67a5eaffaf3afc9153eba771f2))
+
 ## [1.46.24](https://github.com/ElJijuna/code-languages/compare/v1.46.23...v1.46.24) (2026-12-13)
 
 
