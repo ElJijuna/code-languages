@@ -12,7 +12,7 @@ export const php = {
     packageManagers: ['Composer'],
     ecosystems: ['Web', 'WordPress', 'Laravel', 'Symfony'],
   },
-  version: '8.6.0',
+  version: '8.6.1',
   logo: 'https://www.php.net/images/logos/new-php-logo.svg',
   color: '#777BB4',
   i18n: {
