@@ -3,9 +3,13 @@ export type {
   EcosystemRequest,
   ExtensionRequest,
   LanguageCategory,
+  LanguageCollectionRequest,
+  LanguageRequest,
+  PackageManagerRequest,
   ParadigmRequest,
   RelatedRequest,
   ResolvedLanguageRequest,
+  RuntimeRequest,
   StatusRequest,
 } from '@/api';
 export { api, getStatuses } from '@/api';
@@ -357,6 +361,7 @@ export { ziggy } from '@/languages/ziggy';
 export { zsh } from '@/languages/zsh';
 // </auto-generated:language-exports>
 export type {
+  BaseLocale,
   Language,
   LanguageContent,
   LanguageRelations,

@@ -163,7 +163,7 @@ export interface LanguageCollectionRequest {
   related(slug: RuntimeLanguageSlug): LanguageCollectionRequest;
 
   /** Lists the matching catalog slugs without localizing. */
-  slugs(): string[];
+  slugs(): LanguageSlug[];
 
   /** Counts the matching languages without localizing. */
   count(): number;
@@ -321,7 +321,7 @@ const createLanguageCollectionRequest = (
       return narrow(relatedPredicate(slug));
     },
     slugs() {
-      return getLanguageList().map((language) => language.slug);
+      return getLanguageList().map((language) => language.slug as LanguageSlug);
     },
     count() {
       return getLanguageList().length;
@@ -692,5 +692,14 @@ export function getStatuses(): LanguageStatus[] {
 
 export type { CategoryInfo, LanguageCategory } from '@/domain/category/registry';
 export type { EcosystemInfo } from '@/domain/ecosystem/registry';
+export type { PackageManagerInfo } from '@/domain/package-manager/registry';
 export type { ParadigmInfo } from '@/domain/paradigm/registry';
+export type { RuntimeInfo } from '@/domain/runtime/registry';
+export type {
+  BaseLocale,
+  Language,
+  LanguageStatus,
+  Locale,
+  LocalizedLanguage,
+} from '@/types';
 export type { LanguageSlug };

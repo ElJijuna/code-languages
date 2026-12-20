@@ -184,4 +184,5 @@ export const lazyApi = {
   },
 };
 
+export type { BaseLocale, Language, Locale, LocalizedLanguage } from '@/types';
 export type { LanguageSlug };
