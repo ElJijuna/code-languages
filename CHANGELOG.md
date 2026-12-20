@@ -1,3 +1,22 @@
+## [1.46.26](https://github.com/ElJijuna/code-languages/compare/v1.46.25...v1.46.26) (2026-12-20)
+
+
+### Bug Fixes
+
+* update Bazel metadata to 9.4.0 ([85526a7](https://github.com/ElJijuna/code-languages/commit/85526a756193913ce15352a59bf829c5e06a9f6f))
+* update CMake metadata to 4.5.2 ([0706bb1](https://github.com/ElJijuna/code-languages/commit/0706bb1b1867ef14ec7a18ffbda78c97acaf27a0))
+* update Lean metadata to 4.37.1 ([2ad32c0](https://github.com/ElJijuna/code-languages/commit/2ad32c0cd0760caba0b0ebb479960c2b07db3fb5))
+* update Luau metadata to 0.751 ([1411a4f](https://github.com/ElJijuna/code-languages/commit/1411a4f4c067d70ca8d2cf05fd8a9bc9ce16587d))
+* update Mermaid metadata to 13.0.0 ([d027c44](https://github.com/ElJijuna/code-languages/commit/d027c444ed72c2afad33332aa0f6512ff0d03178))
+* update PHP metadata to 8.6.1 ([444ae2f](https://github.com/ElJijuna/code-languages/commit/444ae2fd9e5976ee6b32b55888fe6ae4f795ac98))
+* update Protocol Buffers metadata to 37.1 ([e212f3d](https://github.com/ElJijuna/code-languages/commit/e212f3d7cfbcce0875f039250b8e74946f53a498))
+* update Rego metadata to OPA 1.23.3 ([8fd4119](https://github.com/ElJijuna/code-languages/commit/8fd41195f935ea59e1ffe2fb2a9245bc4c2d8fe9))
+* update Sass metadata to 2.2.0 ([1f9a8a2](https://github.com/ElJijuna/code-languages/commit/1f9a8a269a3af1c7fb4feb2abb752dc45577d014))
+* update Tcl/Tk metadata to 9.0.5 ([45ff5bf](https://github.com/ElJijuna/code-languages/commit/45ff5bf611a5cbf73fa596ca97d9cdb9b5cb4ba6))
+* update Textile metadata to 4.1.19 ([8acd757](https://github.com/ElJijuna/code-languages/commit/8acd7570f8c9fbeed46ce835972a82d2afc13ff9))
+* update TypeScript metadata to 7.1 ([bb8c9b7](https://github.com/ElJijuna/code-languages/commit/bb8c9b70d955d28c5870b6f39b8cf07dfdef6db5))
+* update Vue metadata to 3.5.48 ([5d82a99](https://github.com/ElJijuna/code-languages/commit/5d82a99daba3fafaf30480798dc0af26d60c2530))
+
 ## [1.46.25](https://github.com/ElJijuna/code-languages/compare/v1.46.24...v1.46.25) (2026-12-17)
 
 
