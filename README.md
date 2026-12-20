@@ -144,6 +144,15 @@ such as `"Visual Basic"` and `"Jupyter Notebook!"` resolve to `visual-basic` and
 `webassembly`, and `emacs-lisp`. When the slug is a known literal, `get()` and `load()`
 are typed as always returning a language — no `undefined` check needed.
 
+`api.detect()` and `api.detectAll()` accept an optional `{ content }` with the file's
+content. When the filename does not match any language, the shebang line is used
+instead, so extensionless scripts are detected. A filename match always wins:
+
+```ts
+api.detect("bin/deploy", { content: "#!/usr/bin/env bash\necho hi" }).get()?.slug; // "bash"
+api.detect("script.py", { content: "#!/bin/bash" }).get()?.slug; // "python"
+```
+
 `get()` and `load()` both read from the in-memory catalog bundled with the `api`
 entry point; `load()` returns the same data behind a promise. When bundle size
 matters, use `code-languages/api/lazy` or import individual languages from
@@ -501,7 +510,7 @@ console.log(detected?.slug); // "rust"
 ```
 
 `lazyApi` supports `language()`, `languages()`, `detect()`, `detectAll()`, and
-`extension().langs()` with the same lookup, alias, and ranking rules as `api`. Everything
+`extension().langs()` with the same lookup, alias, ranking, and shebang fallback rules as `api`. Everything
 is async (`.load()` only); collections also offer `slugs()` and `count()` without loading
 anything. Search and category, paradigm, runtime, package manager, ecosystem, status, and
 related filters need every language in memory, so they are only available on `api`.

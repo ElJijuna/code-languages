@@ -1,4 +1,4 @@
-import { detectLanguageSlug, detectLanguageSlugs } from '@/domain/detection/detect-slugs';
+import { type DetectOptions, detectSlugsWithContent } from '@/domain/detection/detect-with-content';
 import { localizeLanguage } from '@/domain/i18n';
 import { loadLanguage } from '@/domain/language/loaders';
 import { hasExtension, resolveLanguageLookup } from '@/domain/language/lookup';
@@ -163,11 +163,15 @@ export const lazyApi = {
    * Detects the first matching language for a filename or path, with the same ranking
    * as `detectLanguageSlug()`, and loads only that language.
    *
+   * Pass `options.content` to fall back to the file's shebang line when the filename
+   * does not match. A filename match always wins.
+   *
    * @example
    * await lazyApi.detect('src/App.vue').locale('es').load();
+   * await lazyApi.detect('bin/deploy', { content: '#!/usr/bin/env bash' }).load(); // Bash
    */
-  detect(filename: string): LazyLanguageRequest {
-    return createLanguageRequest(() => detectLanguageSlug(filename));
+  detect(filename: string, options?: DetectOptions): LazyLanguageRequest {
+    return createLanguageRequest(() => detectSlugsWithContent(filename, options).at(0));
   },
 
   /**
@@ -175,9 +179,10 @@ export const lazyApi = {
    *
    * @example
    * lazyApi.detectAll('include/config.h').slugs(); // ["c", "cpp"]
+   * lazyApi.detectAll('bin/run', { content: '#!/usr/bin/python3' }).slugs(); // ["python"]
    */
-  detectAll(filename: string): LazyLanguageCollectionRequest {
-    return createLanguageCollectionRequest(() => detectLanguageSlugs(filename));
+  detectAll(filename: string, options?: DetectOptions): LazyLanguageCollectionRequest {
+    return createLanguageCollectionRequest(() => detectSlugsWithContent(filename, options));
   },
 
   /**
@@ -200,5 +205,6 @@ export const lazyApi = {
   },
 };
 
+export type { DetectOptions } from '@/domain/detection/detect-with-content';
 export type { BaseLocale, Language, Locale, LocalizedLanguage } from '@/types';
 export type { LanguageSlug };

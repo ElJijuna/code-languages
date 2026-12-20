@@ -5,7 +5,7 @@ import {
   type LanguageCategory,
   matchesCategory,
 } from '@/domain/category/registry';
-import { detectLanguageSlug, detectLanguageSlugs } from '@/domain/detection/detect-slugs';
+import { type DetectOptions, detectSlugsWithContent } from '@/domain/detection/detect-with-content';
 import {
   type EcosystemInfo,
   ecosystemInfoFromDefinition,
@@ -369,8 +369,8 @@ const createGroupSelection = <Definition, Info>(
     return createFilteredLanguageCollection(predicate);
   },
 });
-const getDetectedLanguages = (filename: string) =>
-  detectLanguageSlugs(filename)
+const getDetectedLanguages = (filename: string, options?: DetectOptions) =>
+  detectSlugsWithContent(filename, options)
     .map((slug) => getLanguageBySlug(slug))
     .filter((language): language is Language => Boolean(language));
 
@@ -425,15 +425,15 @@ export const api = {
   /**
    * Detects the first matching language for a filename or path.
    *
+   * Pass `options.content` to fall back to the file's shebang line when the filename
+   * does not match, which detects extensionless scripts. A filename match always wins.
+   *
    * @example
    * api.detect("src/App.vue").locale("es").get();
+   * api.detect("bin/deploy", { content: "#!/usr/bin/env bash" }).get()?.slug; // "bash"
    */
-  detect(filename: string) {
-    return createLanguageRequest(() => {
-      const slug = detectLanguageSlug(filename);
-
-      return slug ? getLanguageBySlug(slug) : undefined;
-    });
+  detect(filename: string, options?: DetectOptions): LanguageRequest {
+    return createLanguageRequest(() => getDetectedLanguages(filename, options).at(0));
   },
 
   /**
@@ -656,9 +656,14 @@ export const api = {
    * Detects every matching language for a filename or path.
    *
    * Useful for ambiguous extensions such as `.h`, which can match C and C++.
+   * Accepts the same `options.content` shebang fallback as `detect()`.
+   *
+   * @example
+   * api.detectAll("include/config.h").slugs(); // ["c", "cpp"]
+   * api.detectAll("bin/run", { content: "#!/usr/bin/python3" }).slugs(); // ["python"]
    */
-  detectAll(filename: string) {
-    return createLanguageCollectionRequest(() => getDetectedLanguages(filename));
+  detectAll(filename: string, options?: DetectOptions): LanguageCollectionRequest {
+    return createLanguageCollectionRequest(() => getDetectedLanguages(filename, options));
   },
 };
 
@@ -668,6 +673,7 @@ export function getStatuses(): LanguageStatus[] {
 }
 
 export type { CategoryInfo, LanguageCategory } from '@/domain/category/registry';
+export type { DetectOptions } from '@/domain/detection/detect-with-content';
 export type { EcosystemInfo } from '@/domain/ecosystem/registry';
 export type { PackageManagerInfo } from '@/domain/package-manager/registry';
 export type { ParadigmInfo } from '@/domain/paradigm/registry';
