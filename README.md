@@ -464,6 +464,23 @@ api.runtime("node").langs().count(); // number of matching languages
 api.search("golang").first()?.slug; // "go"
 ```
 
+`.locale()` sets the locale on the request it is called on and returns that same
+request; it does not create a copy. Call it once per chain. If you save a request and
+branch from it, the branches share its locale, so build one request per locale instead:
+
+```ts
+// Avoid: both variables point to the same request, which now uses "fr"
+const backend = api.category("backend").langs();
+const es = backend.locale("es");
+const fr = backend.locale("fr");
+
+// Prefer: one chain per locale
+const backendEs = api.category("backend").langs().locale("es").get();
+const backendFr = api.category("backend").langs().locale("fr").get();
+```
+
+This also applies to `lazyApi` requests.
+
 ### Lazy API
 
 `code-languages/api/lazy` exports `lazyApi`, which never bundles the catalog. Lookups

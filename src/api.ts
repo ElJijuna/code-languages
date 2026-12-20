@@ -45,6 +45,10 @@ export interface LanguageRequest {
    * Sets the requested locale for this language lookup.
    *
    * Regional locales such as `es-PE` fall back to their base locale before English.
+   *
+   * This sets the locale on this request and returns the same request; it does not
+   * create a copy. Two chains that branch from one saved request share its locale, so
+   * call `.locale()` once per chain or create a new request for each locale.
    */
   locale(locale: Locale): LanguageRequest;
 
@@ -68,7 +72,13 @@ export interface LanguageRequest {
  * so `get()` and `load()` never return `undefined`.
  */
 export interface ResolvedLanguageRequest {
-  /** Sets the requested locale for this language lookup. */
+  /**
+   * Sets the requested locale for this language lookup.
+   *
+   * This sets the locale on this request and returns the same request; it does not
+   * create a copy. Two chains that branch from one saved request share its locale, so
+   * call `.locale()` once per chain or create a new request for each locale.
+   */
   locale(locale: Locale): ResolvedLanguageRequest;
 
   /** Reads the language from the in-memory catalog and localizes it. */
@@ -135,6 +145,12 @@ export interface RelatedRequest {
 export interface LanguageCollectionRequest {
   /**
    * Sets the requested locale for every language returned by this collection lookup.
+   *
+   * This sets the locale on this request and returns the same request; it does not
+   * create a copy. Two chains that branch from one saved request share its locale, so
+   * call `.locale()` once per chain or create a new request for each locale.
+   *
+   * Filters chained after `.locale()` start with the locale that is set at that moment.
    */
   locale(locale: Locale): LanguageCollectionRequest;
 

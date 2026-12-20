@@ -10,6 +10,10 @@ export interface LazyLanguageRequest {
    * Sets the requested locale for this language lookup.
    *
    * Regional locales such as `es-PE` fall back to their base locale before English.
+   *
+   * This sets the locale on this request and returns the same request; it does not
+   * create a copy. Two chains that branch from one saved request share its locale, so
+   * call `.locale()` once per chain or create a new request for each locale.
    */
   locale(locale: Locale): LazyLanguageRequest;
 
@@ -26,7 +30,13 @@ export interface LazyLanguageRequest {
  * so `load()` never resolves to `undefined`.
  */
 export interface ResolvedLazyLanguageRequest {
-  /** Sets the requested locale for this language lookup. */
+  /**
+   * Sets the requested locale for this language lookup.
+   *
+   * This sets the locale on this request and returns the same request; it does not
+   * create a copy. Two chains that branch from one saved request share its locale, so
+   * call `.locale()` once per chain or create a new request for each locale.
+   */
   locale(locale: Locale): ResolvedLazyLanguageRequest;
 
   /** Dynamically imports the language module and localizes it. */
@@ -34,7 +44,13 @@ export interface ResolvedLazyLanguageRequest {
 }
 
 export interface LazyLanguageCollectionRequest {
-  /** Sets the requested locale for every language loaded by this collection. */
+  /**
+   * Sets the requested locale for every language loaded by this collection.
+   *
+   * This sets the locale on this request and returns the same request; it does not
+   * create a copy. Two chains that branch from one saved request share its locale, so
+   * call `.locale()` once per chain or create a new request for each locale.
+   */
   locale(locale: Locale): LazyLanguageCollectionRequest;
 
   /** Lists the matching catalog slugs without loading any language module. */
