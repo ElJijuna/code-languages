@@ -15,7 +15,7 @@ import {
 import { localizeLanguage } from '@/domain/i18n';
 import { languages } from '@/domain/language/catalog';
 import { hasExtension, resolveLanguageLookup } from '@/domain/language/lookup';
-import { type LanguageSlug, languageIndex } from '@/domain/language/registry';
+import type { LanguageSlug } from '@/domain/language/registry';
 import {
   findPackageManager,
   matchesPackageManager,
@@ -184,13 +184,6 @@ export interface LanguageCollectionRequest {
 
 const defaultLocale: Locale = 'en';
 const languageMap = new Map(languages.map((l) => [l.slug, l]));
-/**
- * Resolves a language for `.load()`.
- *
- * This entry point already bundles the full catalog for `.get()`, so loading resolves
- * from memory instead of emitting one dynamic import per language into consumer builds.
- */
-const loadLanguage = async (slug: string): Promise<Language | undefined> => languageMap.get(slug);
 /** Lowercased name and aliases per catalog language, computed once for `api.search`. */
 const searchEntries = languages.map((language) => ({
   language,
@@ -199,10 +192,13 @@ const searchEntries = languages.map((language) => ({
 }));
 const localizeOptionalLanguage = (language: Language | undefined, locale: Locale) =>
   language ? localizeLanguage(language, locale) : undefined;
-const createLanguageRequest = (
-  getLanguage: () => Language | undefined,
-  loadLanguageModule: () => Promise<Language | undefined>,
-): LanguageRequest => {
+/**
+ * Builds a single-language request.
+ *
+ * This entry point already bundles the full catalog, so `.load()` resolves from memory
+ * with the same result as `.get()` instead of emitting one dynamic import per language.
+ */
+const createLanguageRequest = (getLanguage: () => Language | undefined): LanguageRequest => {
   let requestedLocale = defaultLocale;
 
   const request: LanguageRequest = {
@@ -215,7 +211,7 @@ const createLanguageRequest = (
       return localizeOptionalLanguage(getLanguage(), requestedLocale);
     },
     async load() {
-      return localizeOptionalLanguage(await loadLanguageModule(), requestedLocale);
+      return request.get();
     },
   };
 
@@ -273,23 +269,22 @@ const relatedPredicate = (slug: RuntimeLanguageSlug): LanguagePredicate => {
     language.slug !== resolvedSlug &&
     (outgoing.has(language.slug) || getRelationSlugs(language).includes(resolvedSlug));
 };
+/**
+ * Builds a collection request over a list of catalog languages.
+ *
+ * As with single-language requests, `.load()` resolves from memory with the same
+ * result as `.get()`.
+ */
 const createLanguageCollectionRequest = (
   getLanguageList: () => Language[],
-  loadLanguageList: () => Promise<Language[]>,
 ): LanguageCollectionRequest => {
   let requestedLocale = defaultLocale;
 
   /** Builds a narrowed collection over this one, carrying the requested locale forward. */
-  const narrow = (predicate: LanguagePredicate): LanguageCollectionRequest => {
-    const filtered = () => getLanguageList().filter(predicate);
-    const next = createLanguageCollectionRequest(filtered, async () => {
-      const loaded = await Promise.all(filtered().map((language) => loadLanguage(language.slug)));
-
-      return loaded.filter((language): language is Language => Boolean(language));
-    });
-
-    return next.locale(requestedLocale);
-  };
+  const narrow = (predicate: LanguagePredicate): LanguageCollectionRequest =>
+    createLanguageCollectionRequest(() => getLanguageList().filter(predicate)).locale(
+      requestedLocale,
+    );
   const request: LanguageCollectionRequest = {
     locale(locale) {
       requestedLocale = locale;
@@ -333,24 +328,15 @@ const createLanguageCollectionRequest = (
       return getLanguageList().map((language) => localizeLanguage(language, requestedLocale));
     },
     async load() {
-      const loadedLanguages = await loadLanguageList();
-
-      return loadedLanguages.map((language) => localizeLanguage(language, requestedLocale));
+      return request.get();
     },
   };
 
   return request;
 };
 /** Builds a collection request over the catalog languages matching a predicate. */
-const createFilteredLanguageCollection = (predicate: (language: Language) => boolean) => {
-  const filtered = () => languages.filter(predicate);
-
-  return createLanguageCollectionRequest(filtered, async () => {
-    const loaded = await Promise.all(filtered().map((language) => loadLanguage(language.slug)));
-
-    return loaded.filter((language): language is Language => Boolean(language));
-  });
-};
+const createFilteredLanguageCollection = (predicate: LanguagePredicate) =>
+  createLanguageCollectionRequest(() => languages.filter(predicate));
 /**
  * Builds the `info()`/`langs()` pair shared by every group selector
  * (`runtime`, `packageManager`, `category`, `paradigm`, `ecosystem`).
@@ -367,13 +353,6 @@ const createGroupSelection = <Definition, Info>(
     return createFilteredLanguageCollection(predicate);
   },
 });
-const loadDetectedLanguages = async (filename: string) => {
-  const detectedLanguages = await Promise.all(
-    detectLanguageSlugs(filename).map((slug) => loadLanguage(slug)),
-  );
-
-  return detectedLanguages.filter((language): language is Language => Boolean(language));
-};
 const getDetectedLanguages = (filename: string) =>
   detectLanguageSlugs(filename)
     .map((slug) => getLanguageBySlug(slug))
@@ -412,10 +391,9 @@ export const api = {
   ): Slug extends LanguageSlug ? ResolvedLanguageRequest : LanguageRequest {
     const resolvedSlug = resolveLanguageLookup(slug);
 
-    return createLanguageRequest(
-      () => languageMap.get(resolvedSlug),
-      async () => loadLanguage(resolvedSlug),
-    ) as Slug extends LanguageSlug ? ResolvedLanguageRequest : LanguageRequest;
+    return createLanguageRequest(() => languageMap.get(resolvedSlug)) as Slug extends LanguageSlug
+      ? ResolvedLanguageRequest
+      : LanguageRequest;
   },
 
   /**
@@ -425,14 +403,7 @@ export const api = {
    * await api.languages().locale("en-US").load();
    */
   languages() {
-    return createLanguageCollectionRequest(
-      () => [...languages],
-      async () => {
-        const loaded = await Promise.all(languageIndex.map((entry) => loadLanguage(entry.slug)));
-
-        return loaded.filter((language): language is Language => Boolean(language));
-      },
-    );
+    return createLanguageCollectionRequest(() => [...languages]);
   },
 
   /**
@@ -442,14 +413,11 @@ export const api = {
    * api.detect("src/App.vue").locale("es").get();
    */
   detect(filename: string) {
-    return createLanguageRequest(
-      () => {
-        const slug = detectLanguageSlug(filename);
+    return createLanguageRequest(() => {
+      const slug = detectLanguageSlug(filename);
 
-        return slug ? getLanguageBySlug(slug) : undefined;
-      },
-      async () => (await loadDetectedLanguages(filename)).at(0),
-    );
+      return slug ? getLanguageBySlug(slug) : undefined;
+    });
   },
 
   /**
@@ -521,11 +489,7 @@ export const api = {
         .map(({ language }) => language);
     };
 
-    return createLanguageCollectionRequest(ranked, async () => {
-      const loaded = await Promise.all(ranked().map((language) => loadLanguage(language.slug)));
-
-      return loaded.filter((language): language is Language => Boolean(language));
-    });
+    return createLanguageCollectionRequest(ranked);
   },
 
   /**
@@ -678,10 +642,7 @@ export const api = {
    * Useful for ambiguous extensions such as `.h`, which can match C and C++.
    */
   detectAll(filename: string) {
-    return createLanguageCollectionRequest(
-      () => getDetectedLanguages(filename),
-      () => loadDetectedLanguages(filename),
-    );
+    return createLanguageCollectionRequest(() => getDetectedLanguages(filename));
   },
 };
 
