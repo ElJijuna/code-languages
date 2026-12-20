@@ -1,3 +1,17 @@
+# [1.47.0](https://github.com/ElJijuna/code-languages/compare/v1.46.26...v1.47.0) (2026-12-20)
+
+
+### Bug Fixes
+
+* enhance localizeLanguage to ensure independent copies of arrays and nested objects ([a3cb315](https://github.com/ElJijuna/code-languages/commit/a3cb3154907d9ed66f727c9993b4d04e539c44dc))
+* update locale handling in API requests and add tests for request state ([eb7dc95](https://github.com/ElJijuna/code-languages/commit/eb7dc950eb42a8a9c8ad1e0bb614d17f0974abb1))
+* update type exports and enhance type safety in API interfaces ([7152bba](https://github.com/ElJijuna/code-languages/commit/7152bba3e49acea5fd3a03750dd7805e24bc37af))
+
+
+### Features
+
+* add content-based language detection and fallback to shebang for extensionless scripts ([30835c2](https://github.com/ElJijuna/code-languages/commit/30835c27a95a7786d9eef27a20478143ce764e46))
+
 ## [1.46.26](https://github.com/ElJijuna/code-languages/compare/v1.46.25...v1.46.26) (2026-12-20)
 
 
