@@ -12,7 +12,7 @@ export const nushell = {
     packageManagers: ['nupm'],
     ecosystems: ['Shell', 'Unix', 'Windows', 'macOS'],
   },
-  version: '0.117.0',
+  version: '0.118.0',
   logo: 'https://cdn.simpleicons.org/nushell/3AA675',
   color: '#3AA675',
   i18n: {
