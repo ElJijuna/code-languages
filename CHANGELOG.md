@@ -1,3 +1,13 @@
+## [1.47.1](https://github.com/ElJijuna/code-languages/compare/v1.47.0...v1.47.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* update LLVM IR metadata to 23.1.8 ([c345675](https://github.com/ElJijuna/code-languages/commit/c3456751a1009424508cab02f1d9ae7a3a863cf2))
+* update Nushell metadata to 0.118.0 ([b61a0e8](https://github.com/ElJijuna/code-languages/commit/b61a0e84981480ade653e0b524ad8e6b43493009))
+* update Svelte metadata to 5.62.0 ([d97b39b](https://github.com/ElJijuna/code-languages/commit/d97b39b957db15cab542eaffcd2ddfb514fe140f))
+* update Twig metadata to 3.32.0 ([09453f0](https://github.com/ElJijuna/code-languages/commit/09453f05f9439d20f09ea2e098272ad9daf31b64))
+
 # [1.47.0](https://github.com/ElJijuna/code-languages/compare/v1.46.26...v1.47.0) (2026-12-20)
 
 
