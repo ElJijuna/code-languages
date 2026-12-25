@@ -16,7 +16,7 @@ export const scss = {
     packageManagers: ['npm', 'pnpm', 'Yarn', 'Bun'],
     ecosystems: ['Web', 'Design Systems'],
   },
-  version: '2.2.0',
+  version: '2.3.0',
   logo: 'https://sass-lang.com/assets/img/logos/logo.svg',
   color: '#CC6699',
   i18n: {

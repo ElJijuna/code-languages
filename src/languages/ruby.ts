@@ -13,7 +13,7 @@ export const ruby = {
     packageManagers: ['RubyGems', 'Bundler'],
     ecosystems: ['Web', 'Rails', 'DevOps', 'Automation'],
   },
-  version: '4.0.10',
+  version: '4.1.0',
   logo: 'https://www.ruby-lang.org/images/header-ruby-logo.png',
   color: '#CC342D',
   i18n: {
