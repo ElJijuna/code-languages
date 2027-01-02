@@ -12,7 +12,7 @@ export const nunjucks = {
     packageManagers: ['npm', 'pnpm', 'Yarn'],
     ecosystems: ['Web', 'Node.js', 'Static Sites'],
   },
-  version: '3.2.4',
+  version: '3.2.5',
   logo: 'https://cdn.simpleicons.org/nunjucks/1C4A1C',
   color: '#1C4A1C',
   i18n: {
