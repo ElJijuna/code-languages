@@ -12,7 +12,7 @@ export const circom = {
     packageManagers: ['npm', 'Cargo'],
     ecosystems: ['Zero-knowledge proofs', 'Ethereum', 'zkSNARKs'],
   },
-  version: '2.2.3',
+  version: '2.3.0',
   logo: 'https://cdn.jsdelivr.net/gh/vscode-icons/vscode-icons@master/icons/file_type_circom.svg',
   color: '#EA7252',
   i18n: {
